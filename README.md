@@ -1,65 +1,26 @@
-# CashFlow Intelligence
+# CashFlow Intelligence — SME prototype
 
-**An SME cash-flow forecasting and decision-support prototype** built around a fictional US restaurant company, Urban Table Restaurant.
-
-## What it demonstrates
-
-- Daily 90-day cash forecasting
-- Separation of sales from expected cash collections
-- Card and delivery settlement timing assumptions
-- Accounts receivable and payable visibility
-- Recurring expense schedules
-- Minimum cash reserve alerts
-- Scenario analysis for sales, food costs and collection delays
-- CSV and Excel forecast exports
-- Financial methodology and model limitations
-
-## Tech stack
-
-Python · Streamlit · pandas · NumPy · Plotly · openpyxl
+An industry-neutral SME cash-flow planning prototype built with Python, Streamlit, pandas and Plotly.
 
 ## Run locally
 
-1. Install Python 3.10 or later.
-2. Open a terminal in this project folder.
-3. Install dependencies:
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
+## Workbook input
 
-4. Start the app:
+The app accepts an Excel workbook with three worksheets:
 
-   ```bash
-   python -m streamlit run app.py
-   ```
+- `Cash_Flow`: `Date`, `Direction` (`Inflow` or `Outflow`), `Category`, `Description`, `Amount`, `Status` (`Actual` or `Forecast`). Future-dated forecast rows are included in the projection.
+- `Recurring`: `Item`, `Direction`, `Category`, `Amount`, `Frequency`, `Next_Date`, and optional `End_Date`.
+- `Assumptions`: `Parameter` and `Value`, including Business name, Currency, Opening cash, Minimum cash reserve, Forecast start date and Forecast days.
 
-5. Open the local URL printed in the terminal (usually `http://localhost:8501`).
+Use the in-app download button to obtain the Excel template with illustrative data. The included default workspace is a fictional SME and is not a real company's data.
 
-On Windows, `py -m pip install -r requirements.txt` and `py -m streamlit run app.py` are also valid.
+## Important model behaviour
 
-## Deploy
+Historical rows marked `Actual` are retained for context and data-quality checks; they are not extrapolated. Future rows marked `Forecast` and recurring schedules drive the daily cash forecast. Avoid duplicating an item in both forecast transactions and recurring schedules.
 
-The simplest free portfolio deployment path is Streamlit Community Cloud:
-
-1. Create a GitHub repository and upload the project files.
-2. Visit https://share.streamlit.io/ and sign in with GitHub.
-3. Select the repository, branch `main`, and main file `app.py`.
-4. Deploy. The app uses the workbook stored in `data/` by default.
-5. Add the public app URL to your portfolio and CV.
-
-## Data
-
-The included Excel workbook contains synthetic data only. It is not connected to a real restaurant, bank, payment processor or accounting platform.
-
-## Model design
-
-The daily cash balance follows:
-
-`Closing cash = Opening cash + cash inflows - cash outflows`
-
-Projected sales use historical weekday averages scaled to an editable daily baseline. Dine-in sales are treated as immediate cash; takeaway/card and delivery receipts are delayed based on assumptions. Opening receivables, payables and recurring expenses are scheduled using expected cash dates.
-
-## Limitations and responsible use
-
-This is an educational portfolio prototype, not a production treasury system or accounting application. The model uses simplified assumptions and does not fully model taxes, tips, refunds, inventory, debt amortisation, seasonality, uncertainty, or every payment processor's settlement rules. Validate data and assumptions before using any output for business decisions.
+This is an educational decision-support prototype, not a production accounting or treasury system. It does not connect to bank feeds, automatically infer missing dates, or provide probabilistic forecasts. Validate all source data and assumptions before using outputs in real decisions.
